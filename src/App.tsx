@@ -7,8 +7,9 @@ import { TestPage } from './TestPage';
 import { ComparePage } from './ComparePage';
 import { MinePage } from './MinePage';
 const TechPage = lazy(() => import('./TechPage'));
+const SignalPage = lazy(() => import('./SignalPage'));
 
-const ROUTES = ['map', 'compare', 'test', 'mine', 'tech'] as const;
+const ROUTES = ['map', 'compare', 'test', 'mine', 'tech', 'signal'] as const;
 export type Route = (typeof ROUTES)[number];
 const current = (): Route => {
   const r = location.hash.replace(/^#\/?/, '').split('?')[0] as Route;
@@ -55,7 +56,8 @@ export function App() {
     <>
       <header className="top">
         <a className="brand" href="#/map">Jeli</a>
-        <nav className="top-nav">{(['map', 'compare', 'mine', 'tech'] as Route[]).map((r) => link(r))}</nav>
+        <nav className="top-nav">{(['map', 'signal', 'compare', 'tech', 'mine'] as Route[]).map((r) => link(r))}</nav>
+        <a className="mine-link" href="#/mine" aria-label={t('mine')} aria-current={route === 'mine' ? 'page' : undefined}><Icon name="mine" /></a>
         <label className="lang">
           <span className="sr">{t('lang')}</span>
           <select value={lang} onChange={(e) => setLang(e.target.value as Lang)}>
@@ -70,10 +72,11 @@ export function App() {
         {route === 'compare' && <ComparePage data={full} />}
         {route === 'test' && <TestPage data={full} />}
         {route === 'mine' && <MinePage data={full} />}
+        {route === 'signal' && <Suspense fallback={<p className="wrap muted">{t('loading')}</p>}><SignalPage /></Suspense>}
         {route === 'tech' && <Suspense fallback={<p className="wrap muted">{t('loading')}</p>}><TechPage /></Suspense>}
       </main>
       <nav className="tabs">
-        {link('map')}{link('compare')}{link('test', 'tab-test')}{link('mine')}{link('tech')}
+        {link('map')}{link('signal')}{link('test', 'tab-test')}{link('compare')}{link('tech')}
       </nav>
     </>
   );

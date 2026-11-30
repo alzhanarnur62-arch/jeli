@@ -8,6 +8,7 @@ const PATHS: Record<string, ReactNode> = {
   test: <path d="M8 5.5v13l11-6.5Z" />,
   mine: <><circle cx="12" cy="12" r="8.5" /><path d="M12 7v5l3.5 2" /></>,
   tech: <path d="M12 12v9M8.5 8.5a5 5 0 0 1 7 0M5.5 5.5a9.2 9.2 0 0 1 13 0M12 12h.01" />,
+  signal: <><path d="M4 20l4-9 4 9M5.5 17h5" /><circle cx="8" cy="9" r="1.5" /><path d="M12 8c2.5-3.5 4.5-4 7-3M14 12c2-1.5 3.5-1.5 5.5-.5" /></>,
   close: <path d="M6 6l12 12M18 6L6 18" />,
   trash: <path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13" />,
 };

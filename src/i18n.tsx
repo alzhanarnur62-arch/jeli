@@ -10,6 +10,7 @@ const D = {
   compare: ['Салыстыру', 'Сравнение', 'Compare'],
   mine: ['Менікі', 'Мои', 'Mine'],
   tech: ['4G және 5G', '4G и 5G', '4G vs 5G'],
+  signal: ['Сигнал', 'Сигнал', 'Signal'],
   test: ['Өлшеу', 'Замер', 'Test'],
   lang: ['Тіл', 'Язык', 'Language'],
   mbps: ['Мбит/с', 'Мбит/с', 'Mbps'],
